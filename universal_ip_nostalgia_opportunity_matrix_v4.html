@@ -1,0 +1,502 @@
+
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+.wrap { padding: 1.5rem 1rem 1rem; font-family: var(--font-sans, sans-serif); }
+.tabs { display: flex; gap: 8px; margin-bottom: 1.25rem; flex-wrap: wrap; }
+.tab { font-size: 13px; padding: 6px 14px; border: 0.5px solid var(--color-border-secondary); border-radius: 8px; cursor: pointer; background: transparent; color: var(--color-text-secondary); }
+.tab.active { background: var(--color-background-secondary); color: var(--color-text-primary); border-color: var(--color-border-primary); font-weight: 500; }
+.tab:hover:not(.active) { background: var(--color-background-secondary); }
+.section { display: none; }
+.section.active { display: block; }
+.info-bar { border-radius: 8px; padding: 10px 14px; margin-bottom: 1rem; font-size: 12px; line-height: 1.6; }
+.ib-blue { background: var(--color-background-info,#E6F1FB); color: var(--color-text-info,#185FA5); }
+.ib-green { background: var(--color-background-success,#EAF3DE); color: var(--color-text-success,#3B6D11); }
+.toggle-row { display: flex; align-items: center; gap: 8px; margin-bottom: 1rem; flex-wrap: wrap; }
+.tbtn { font-size: 12px; padding: 5px 12px; border: 0.5px solid var(--color-border-secondary); border-radius: 8px; cursor: pointer; background: transparent; color: var(--color-text-secondary); }
+.tbtn.on { background: var(--color-background-info,#E6F1FB); color: var(--color-text-info,#185FA5); border-color: #378ADD; }
+.legend { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 0.75rem; font-size: 11.5px; color: var(--color-text-secondary); align-items: center; }
+.ld { display: flex; align-items: center; gap: 5px; }
+.lc { width: 11px; height: 11px; border-radius: 50%; flex-shrink: 0; }
+.fruit-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1rem; margin-bottom: 1.5rem; }
+.fruit-card { border-radius: 12px; padding: 1rem 1.25rem; border: 0.5px solid var(--color-border-tertiary); background: var(--color-background-primary); }
+.fruit-card.gold { border-color: #BA7517; background: #FAEEDA22; }
+.fruit-card.silver { border-color: #639922; background: #EAF3DE22; }
+.fruit-tag { font-size: 10px; font-weight: 500; padding: 2px 8px; border-radius: 10px; display: inline-block; margin-bottom: 8px; }
+.tag-gold { background: #FAEEDA; color: #854F0B; }
+.tag-silver { background: #EAF3DE; color: #3B6D11; }
+.tag-watch { background: #E6F1FB; color: #185FA5; }
+.fruit-card h4 { font-size: 14px; font-weight: 500; color: var(--color-text-primary); margin-bottom: 4px; }
+.fruit-card .sub { font-size: 11.5px; color: var(--color-text-secondary); line-height: 1.6; }
+.fruit-card .score-row { display: flex; gap: 12px; margin-top: 10px; flex-wrap: wrap; }
+.score-pill { font-size: 11px; padding: 3px 8px; border-radius: 6px; background: var(--color-background-secondary); color: var(--color-text-secondary); }
+.score-pill strong { color: var(--color-text-primary); }
+.card-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(255px, 1fr)); gap: 1rem; }
+.card { background: var(--color-background-secondary); border-radius: 12px; padding: 1rem 1.25rem; }
+.card h4 { font-size: 13px; font-weight: 500; margin-bottom: 0.5rem; color: var(--color-text-primary); }
+.card p { font-size: 12px; color: var(--color-text-secondary); line-height: 1.6; }
+.mono { font-family: var(--font-mono,monospace); font-size: 11px; background: var(--color-background-primary); border: 0.5px solid var(--color-border-tertiary); border-radius: 8px; padding: 8px 10px; margin-top: 8px; color: var(--color-text-primary); line-height: 1.75; white-space: pre-wrap; }
+.tbl-wrap { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; font-size: 11px; }
+th { text-align: left; padding: 7px 7px; font-weight: 500; border-bottom: 0.5px solid var(--color-border-secondary); color: var(--color-text-secondary); font-size: 10.5px; white-space: nowrap; }
+td { padding: 5px 7px; border-bottom: 0.5px solid var(--color-border-tertiary); color: var(--color-text-primary); vertical-align: middle; }
+tr:last-child td { border-bottom: none; }
+.badge { font-size: 9.5px; padding: 2px 5px; border-radius: 8px; font-weight: 500; white-space: nowrap; }
+.bi { background:#E6F1FB; color:#185FA5; }
+.bd { background:#EAF3DE; color:#3B6D11; }
+.bl { background:#FAEEDA; color:#854F0B; }
+.bu { background:#FBEAF0; color:#993556; }
+.era { font-size: 10.5px; font-weight: 500; color: var(--color-text-tertiary); padding: 7px 7px 3px; text-transform: uppercase; letter-spacing: 0.04em; }
+.hi { color: #3B6D11; font-weight: 500; }
+.lo { color: #A32D2D; }
+.note { font-size: 11px; color: var(--color-text-tertiary); margin-top: 0.75rem; line-height: 1.7; }
+.bar-wrap { width: 60px; display: inline-block; height: 6px; background: var(--color-background-secondary); border-radius: 3px; vertical-align: middle; }
+.bar-fill { height: 6px; border-radius: 3px; background: #639922; }
+.bar-fill.amber { background: #BA7517; }
+.bar-fill.blue { background: #378ADD; }
+.bar-fill.red { background: #A32D2D; }
+</style>
+
+<div class="wrap">
+  <div class="tabs">
+    <button class="tab active" onclick="showTab('matrix')">Opportunity Matrix</button>
+    <button class="tab" onclick="showTab('fruit')">Low-Hanging Fruit</button>
+    <button class="tab" onclick="showTab('calc')">Nostalgia Scoring</button>
+    <button class="tab" onclick="showTab('table')">Full Data Table</button>
+  </div>
+
+  <!-- MATRIX -->
+  <div id="matrix" class="section active">
+    <div class="info-bar ib-blue">X-axis = Current annual search volume. Y-axis = <strong>Revival-adjusted net profit potential</strong> — blends licensing-adjusted profit score with a Nostalgia Uplift Multiplier (NUM) derived from historical merch sales, home video performance, and current cultural resonance. Toggle to isolate the nostalgia boost per IP.</div>
+    <div class="toggle-row">
+      <span style="font-size:12px;color:var(--color-text-secondary);">Y-axis:</span>
+      <button class="tbtn on" id="btn-revival" onclick="setMode('revival')">Revival-adjusted net score</button>
+      <button class="tbtn" id="btn-net" onclick="setMode('net')">Licensing-adjusted net only</button>
+      <button class="tbtn" id="btn-uplift" onclick="setMode('uplift')">Nostalgia uplift delta only</button>
+    </div>
+    <div class="legend">
+      <span class="ld"><span class="lc" style="background:#378ADD"></span>Illumination</span>
+      <span class="ld"><span class="lc" style="background:#639922"></span>DreamWorks</span>
+      <span class="ld"><span class="lc" style="background:#BA7517"></span>Licensed/Co-prod</span>
+      <span class="ld"><span class="lc" style="background:#D4537E"></span>Universal Legacy</span>
+      <span class="ld"><span class="lc" style="background:#A32D2D"></span>Lapsed/3rd-party</span>
+      <span style="font-size:11px;color:var(--color-text-tertiary);">Bubble = franchise BO · Ring = high nostalgia uplift</span>
+    </div>
+    <div style="position:relative;width:100%;height:640px;"><canvas id="mc"></canvas></div>
+    <p style="font-size:11px;color:var(--color-text-tertiary);margin-top:6px;">Bubbles with a white ring have Nostalgia Uplift > 8 points — highest revival potential. Hover for full breakdown including merch history and home video score.</p>
+  </div>
+
+  <!-- LOW-HANGING FRUIT -->
+  <div id="fruit" class="section">
+    <div class="info-bar ib-green">These IPs score high on nostalgia/home video history but low on current search volume — meaning strong brand equity exists but public awareness has lapsed. A targeted campaign (streaming placement, merchandise drop, sequel announcement) could unlock significant value at relatively low cost since Universal owns them outright.</div>
+    <div class="fruit-grid">
+      <div class="fruit-card gold">
+        <span class="fruit-tag tag-gold">Tier 1 — Golden opportunity</span>
+        <h4>Rise of the Guardians</h4>
+        <div class="sub">Theatrical box office flop that became a cult classic. <strong>Netflix ranked it #3 globally in 2025</strong> with 9M hours viewed. Active Tumblr/TikTok fandom around Jack Frost. Merchandising campaign was planned but never launched at release — huge untapped shelf. 100% Universal-owned, zero royalties. A sequel announcement alone would generate massive social response.</div>
+        <div class="score-row">
+          <span class="score-pill">Search: <strong>40</strong></span>
+          <span class="score-pill">Net score: <strong>30</strong></span>
+          <span class="score-pill">Nostalgia uplift: <strong>+14</strong></span>
+          <span class="score-pill">Revival score: <strong>44</strong></span>
+        </div>
+      </div>
+      <div class="fruit-card gold">
+        <span class="fruit-tag tag-gold">Tier 1 — Golden opportunity</span>
+        <h4>Prince of Egypt</h4>
+        <div class="sub">West End musical ran 2020–2022 and now streams on BroadwayHD via NBCUniversal deal. Regional productions active globally in 2024. "When You Believe" remains a perennial recital and talent show staple. Strong multi-generational brand — millennials know the film, Gen Z discovers it via TikTok music threads. A 4K re-release or live-action remake would face zero rights friction.</div>
+        <div class="score-row">
+          <span class="score-pill">Search: <strong>35</strong></span>
+          <span class="score-pill">Net score: <strong>28</strong></span>
+          <span class="score-pill">Nostalgia uplift: <strong>+16</strong></span>
+          <span class="score-pill">Revival score: <strong>44</strong></span>
+        </div>
+      </div>
+      <div class="fruit-card gold">
+        <span class="fruit-tag tag-gold">Tier 1 — Golden opportunity</span>
+        <h4>Balto</h4>
+        <div class="sub">Theatrical bomb that became a massive home video hit — VHS sales rescued the franchise and prompted two DTV sequels. <strong>Based on a true story</strong> (1925 Nome serum run), which gives it documentary/prestige remake appeal. "Underdog triumph" narrative fits the current cultural moment. Togo (2019) proved this story has modern audience appetite. 100% Universal-owned.</div>
+        <div class="score-row">
+          <span class="score-pill">Search: <strong>18</strong></span>
+          <span class="score-pill">Net score: <strong>8</strong></span>
+          <span class="score-pill">Nostalgia uplift: <strong>+12</strong></span>
+          <span class="score-pill">Revival score: <strong>20</strong></span>
+        </div>
+      </div>
+      <div class="fruit-card silver">
+        <span class="fruit-tag tag-silver">Tier 2 — Strong candidate</span>
+        <h4>An American Tail</h4>
+        <div class="sub">Spielberg-produced classic with strong immigration themes that resonate powerfully in today's political climate. Highest-grossing non-Disney animated film at its 1986 release. "Somewhere Out There" is a generational touchstone song. Active on Netflix and Amazon Prime. The story's immigrant-child perspective feels timely for a reboot or prestige streaming series.</div>
+        <div class="score-row">
+          <span class="score-pill">Search: <strong>22</strong></span>
+          <span class="score-pill">Net score: <strong>18</strong></span>
+          <span class="score-pill">Nostalgia uplift: <strong>+10</strong></span>
+          <span class="score-pill">Revival score: <strong>28</strong></span>
+        </div>
+      </div>
+      <div class="fruit-card silver">
+        <span class="fruit-tag tag-silver">Tier 2 — Strong candidate</span>
+        <h4>Woody Woodpecker</h4>
+        <div class="sub">Already being actively revived — <em>Woody Woodpecker Goes to Camp</em> launched on Netflix April 2024, a sequel to the 2018 film. <strong>MeTV began airing classic shorts in 2023</strong>, marking a return to TV after 21 years. Strong theme park presence at Universal Florida. The character has multigenerational recognition across 84+ years. Pipeline is active — needs theatrical ambition upgrade.</div>
+        <div class="score-row">
+          <span class="score-pill">Search: <strong>25</strong></span>
+          <span class="score-pill">Net score: <strong>18</strong></span>
+          <span class="score-pill">Nostalgia uplift: <strong>+11</strong></span>
+          <span class="score-pill">Revival score: <strong>29</strong></span>
+        </div>
+      </div>
+      <div class="fruit-card silver">
+        <span class="fruit-tag tag-silver">Tier 2 — Strong candidate</span>
+        <h4>Megamind</h4>
+        <div class="sub">Peacock launched <em>Megamind Rules!</em> animated series in 2024, signaling Universal sees revival value here. Will Ferrell's brand remains strong. "Villain who becomes hero" archetype is resonant across modern IP. Low merch history means upside is uncaptured. 100% Universal-owned with zero royalties and an active pipeline already in motion.</div>
+        <div class="score-row">
+          <span class="score-pill">Search: <strong>32</strong></span>
+          <span class="score-pill">Net score: <strong>24</strong></span>
+          <span class="score-pill">Nostalgia uplift: <strong>+9</strong></span>
+          <span class="score-pill">Revival score: <strong>33</strong></span>
+        </div>
+      </div>
+      <div class="fruit-card">
+        <span class="fruit-tag tag-watch">Tier 3 — Watch list</span>
+        <h4>Antz</h4>
+        <div class="sub">Strong adult nostalgia (R-rated animated film audience), but the IP sits in a complicated position — Woody Allen as lead voice now creates significant reputational friction for any revival. Low merchandise history. Social discourse around the film skews negative in current climate, limiting upside even with zero licensing cost.</div>
+        <div class="score-row">
+          <span class="score-pill">Search: <strong>22</strong></span>
+          <span class="score-pill">Net score: <strong>17</strong></span>
+          <span class="score-pill">Nostalgia uplift: <strong>+4</strong></span>
+          <span class="score-pill">Revival score: <strong>21</strong></span>
+        </div>
+      </div>
+      <div class="fruit-card">
+        <span class="fruit-tag tag-watch">Tier 3 — Watch list</span>
+        <h4>Curious George</h4>
+        <div class="sub">PBS Kids TV series keeps the brand warm with young children, but Universal's rights are limited by HMH/Houghton Mifflin book IP royalties (~6%). Theatrical ceiling is low — the 2006 film underperformed. Best vehicle is a streaming animated series or seasonal specials rather than a theatrical reboot. Ongoing royalty cost limits net value.</div>
+        <div class="score-row">
+          <span class="score-pill">Search: <strong>32</strong></span>
+          <span class="score-pill">Net score: <strong>18</strong></span>
+          <span class="score-pill">Nostalgia uplift: <strong>+6</strong></span>
+          <span class="score-pill">Revival score: <strong>24</strong></span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- NOSTALGIA SCORING METHODOLOGY -->
+  <div id="calc" class="section">
+    <div class="card-grid">
+      <div class="card">
+        <h4>Nostalgia Uplift Multiplier (NUM)</h4>
+        <p>The NUM is the additional profit score points added when public awareness is reactivated. It is the difference between the "latent brand equity score" (what the IP could score if public awareness matched its historical resonance) and the current licensing-adjusted net score.</p>
+        <div class="mono">NUM = Latent_Equity_Score − Net_Score
+
+Latent_Equity_Score =
+  Historical_Merch_Score   (0–10)
++ Home_Video_Score         (0–10)
++ Cultural_Resonance_Score (0–10)
++ Fandom_Activity_Score    (0–10)
++ Revival_Friction_Score   (0–10, inverted)
+
+NUM is then added to Net_Score to produce
+the Revival-Adjusted Score shown on Y-axis
+in "Revival mode"</div>
+      </div>
+      <div class="card">
+        <h4>Historical merchandise score (0–10)</h4>
+        <p>Based on documented historical merchandise campaigns, licensed product lines, and consumer products revenue at peak. Despicable Me anchored at 10. Legacy IPs scored against their era-adjusted peak.</p>
+        <div class="mono">DespMe/Minions:     10 (>$5B lifetime merch)
+Shrek:              9  (~$900M peak)
+KFP / HTTYD:        7  (~$500–600M lifetime)
+Prince of Egypt:    6  (strong music/book tie-ins)
+An American Tail:   6  (Sears marketing push, 1986)
+Balto:              4  (home video drove sequels)
+Woody Woodpecker:   7  (84yr legacy, park merch)
+Rise of Guardians:  3  (campaign planned, not launched)
+Antz:               2  (minimal consumer products)
+Megamind:           4  (moderate toy lines)
+Curious George:     6  (strong book/TV merch)</div>
+      </div>
+      <div class="card">
+        <h4>Home video score (0–10)</h4>
+        <p>Measures how strongly the IP performed in home video (VHS → DVD → digital/streaming), relative to its theatrical performance. IPs that underperformed theatrically but excelled on home media score higher here — this gap is the core "low-hanging fruit" signal.</p>
+        <div class="mono">Balto:              9  (theatrical bomb → VHS hit,
+                              prompted 2 DTV sequels)
+An American Tail:   8  (massive VHS seller,
+                              available Netflix + Prime)
+Rise of Guardians:  9  (Netflix #3 globally 2025,
+                              9M hrs viewed)
+Prince of Egypt:    8  (strong DVD + BroadwayHD)
+Woody Woodpecker:   7  (MeTV 2023 revival + Netflix
+                              2024 sequel)
+Antz:               5  (solid DVD seller)
+Megamind:           6  (Netflix, Peacock series 2024)
+Curious George:     6  (PBS Kids ongoing series)</div>
+      </div>
+      <div class="card">
+        <h4>Cultural resonance score (0–10)</h4>
+        <p>Measures ongoing organic cultural presence: social media discussion, fan fiction, memes, music streaming ("When You Believe"), YouTube views, academic/critical reassessment, and thematic relevance to current cultural conversations.</p>
+        <div class="mono">Prince of Egypt:    9  (West End musical 2020–22,
+                              BroadwayHD, regional tours
+                              2024, "When You Believe"
+                              perennial hit)
+Rise of Guardians:  8  (TikTok nostalgia, Tumblr
+                              fan fiction, Jack Frost
+                              fandom still active)
+An American Tail:   7  (immigration themes timely,
+                              "Somewhere Out There"
+                              still performed)
+Balto:              6  (true story + Togo 2019
+                              proved story appeal)
+Woody Woodpecker:   6  (84yr icon, MeTV return)
+Antz:               3  (Woody Allen baggage limits)
+Megamind:           6  (Peacock series signals
+                              active brand investment)</div>
+      </div>
+      <div class="card">
+        <h4>Fandom activity score (0–10)</h4>
+        <p>Active fan communities on Tumblr, Reddit, TikTok, AO3 fan fiction, DeviantArt, and dedicated wikis. High fandom activity with low commercial output = high low-hanging fruit signal (demand exists, supply is absent).</p>
+        <div class="mono">Rise of Guardians:  9  (massive Tumblr/TikTok
+                              fandom, Jack Frost ships,
+                              Wikipedia active wiki)
+Prince of Egypt:    7  (musical fandom + film
+                              nostalgia communities)
+Megamind:           7  (Peacock series 2024 +
+                              Reddit fan community)
+Balto:              6  (nostalgia forums, AO3
+                              fan fiction active)
+An American Tail:   5  (Fievel nostalgia groups,
+                              immigration diaspora
+                              communities)
+Woody Woodpecker:   5  (classic cartoon collectors
+                              + MeTV audience)</div>
+      </div>
+      <div class="card">
+        <h4>Revival friction score (0–10, inverted)</h4>
+        <p>Barriers to a revival campaign: licensing complexity, talent reputational issues, dated themes, or franchise fatigue. Low friction = high score. This is subtracted from potential — lower score = higher friction, dampens NUM.</p>
+        <div class="mono">Rise of Guardians:  9  (zero friction — owned,
+                              talent neutral, themes
+                              evergreen)
+Balto:              9  (true story + owned +
+                              no talent baggage)
+An American Tail:   8  (Spielberg legacy +
+                              owned IP)
+Prince of Egypt:    8  (owned, musical already
+                              proven, themes timeless)
+Woody Woodpecker:   7  (owned, revival active)
+Megamind:           7  (owned, Peacock active)
+Curious George:     5  (HMH royalty friction)
+Antz:               2  (Woody Allen baggage —
+                              high reputational risk)</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- FULL DATA TABLE -->
+  <div id="table" class="section">
+    <div class="tbl-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Franchise</th><th>Studio</th><th>URR</th>
+            <th>Merch Hist.</th><th>Home Video</th><th>Cult Res.</th><th>Fandom</th><th>Friction</th>
+            <th>NUM</th><th>Net Score</th><th>Revival Score</th><th>Search Idx</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td colspan="12" class="era">Illumination — Fully Owned</td></tr>
+          <tr><td>Despicable Me/Minions</td><td><span class="badge bi">Illum.</span></td><td class="hi">1.00</td><td><div class="bar-wrap"><div class="bar-fill blue" style="width:100%"></div></div></td><td><div class="bar-wrap"><div class="bar-fill blue" style="width:100%"></div></div></td><td><div class="bar-wrap"><div class="bar-fill blue" style="width:100%"></div></div></td><td><div class="bar-wrap"><div class="bar-fill blue" style="width:100%"></div></div></td><td><div class="bar-wrap"><div class="bar-fill blue" style="width:100%"></div></div></td><td>+2</td><td>96</td><td class="hi">98</td><td>95</td></tr>
+          <tr><td>Secret Life of Pets</td><td><span class="badge bi">Illum.</span></td><td class="hi">1.00</td><td><div class="bar-wrap"><div class="bar-fill blue" style="width:50%"></div></div></td><td><div class="bar-wrap"><div class="bar-fill blue" style="width:55%"></div></div></td><td><div class="bar-wrap"><div class="bar-fill blue" style="width:50%"></div></div></td><td><div class="bar-wrap"><div class="bar-fill blue" style="width:40%"></div></div></td><td><div class="bar-wrap"><div class="bar-fill blue" style="width:80%"></div></div></td><td>+4</td><td>45</td><td>49</td><td>42</td></tr>
+          <tr><td>Sing</td><td><span class="badge bi">Illum.</span></td><td class="hi">1.00</td><td><div class="bar-wrap"><div class="bar-fill blue" style="width:45%"></div></div></td><td><div class="bar-wrap"><div class="bar-fill blue" style="width:55%"></div></div></td><td><div class="bar-wrap"><div class="bar-fill blue" style="width:55%"></div></div></td><td><div class="bar-wrap"><div class="bar-fill blue" style="width:35%"></div></div></td><td><div class="bar-wrap"><div class="bar-fill blue" style="width:85%"></div></div></td><td>+5</td><td>38</td><td>43</td><td>38</td></tr>
+          <tr><td>The Grinch</td><td><span class="badge bi">Illum.</span></td><td>0.95</td><td><div class="bar-wrap"><div class="bar-fill blue" style="width:65%"></div></div></td><td><div class="bar-wrap"><div class="bar-fill blue" style="width:75%"></div></div></td><td><div class="bar-wrap"><div class="bar-fill blue" style="width:85%"></div></div></td><td><div class="bar-wrap"><div class="bar-fill blue" style="width:60%"></div></div></td><td><div class="bar-wrap"><div class="bar-fill blue" style="width:70%"></div></div></td><td>+8</td><td>40</td><td>48</td><td>55</td></tr>
+          <tr><td>Migration</td><td><span class="badge bi">Illum.</span></td><td class="hi">1.00</td><td><div class="bar-wrap"><div class="bar-fill blue" style="width:20%"></div></div></td><td><div class="bar-wrap"><div class="bar-fill blue" style="width:45%"></div></div></td><td><div class="bar-wrap"><div class="bar-fill blue" style="width:30%"></div></div></td><td><div class="bar-wrap"><div class="bar-fill blue" style="width:20%"></div></div></td><td><div class="bar-wrap"><div class="bar-fill blue" style="width:90%"></div></div></td><td>+3</td><td>26</td><td>29</td><td>28</td></tr>
+          <tr><td>The Lorax</td><td><span class="badge bi">Illum.</span></td><td class="hi">1.00</td><td><div class="bar-wrap"><div class="bar-fill blue" style="width:40%"></div></div></td><td><div class="bar-wrap"><div class="bar-fill blue" style="width:60%"></div></div></td><td><div class="bar-wrap"><div class="bar-fill blue" style="width:55%"></div></div></td><td><div class="bar-wrap"><div class="bar-fill blue" style="width:40%"></div></div></td><td><div class="bar-wrap"><div class="bar-fill blue" style="width:80%"></div></div></td><td>+6</td><td>28</td><td>34</td><td>30</td></tr>
+          <tr><td colspan="12" class="era">DreamWorks — Fully Owned</td></tr>
+          <tr><td>Shrek (incl. Puss)</td><td><span class="badge bd">DWA</span></td><td class="hi">1.00</td><td><div class="bar-wrap"><div class="bar-fill" style="width:95%"></div></div></td><td><div class="bar-wrap"><div class="bar-fill" style="width:95%"></div></div></td><td><div class="bar-wrap"><div class="bar-fill" style="width:100%"></div></div></td><td><div class="bar-wrap"><div class="bar-fill" style="width:100%"></div></div></td><td><div class="bar-wrap"><div class="bar-fill" style="width:100%"></div></div></td><td>+3</td><td>84</td><td class="hi">87</td><td>88</td></tr>
+          <tr><td>Kung Fu Panda</td><td><span class="badge bd">DWA</span></td><td class="hi">1.00</td><td><div class="bar-wrap"><div class="bar-fill" style="width:72%"></div></div></td><td><div class="bar-wrap"><div class="bar-fill" style="width:80%"></div></div></td><td><div class="bar-wrap"><div class="bar-fill" style="width:80%"></div></div></td><td><div class="bar-wrap"><div class="bar-fill" style="width:75%"></div></div></td><td><div class="bar-wrap"><div class="bar-fill" style="width:90%"></div></div></td><td>+4</td><td>74</td><td>78</td><td>72</td></tr>
+          <tr><td>How to Train Your Dragon</td><td><span class="badge bd">DWA</span></td><td class="hi">1.00</td><td><div class="bar-wrap"><div class="bar-fill" style="width:68%"></div></div></td><td><div class="bar-wrap"><div class="bar-fill" style="width:85%"></div></div></td><td><div class="bar-wrap"><div class="bar-fill" style="width:80%"></div></div></td><td><div class="bar-wrap"><div class="bar-fill" style="width:80%"></div></div></td><td><div class="bar-wrap"><div class="bar-fill" style="width:95%"></div></div></td><td>+5</td><td>72</td><td>77</td><td>68</td></tr>
+          <tr><td>Madagascar</td><td><span class="badge bd">DWA</span></td><td class="hi">1.00</td><td><div class="bar-wrap"><div class="bar-fill" style="width:62%"></div></div></td><td><div class="bar-wrap"><div class="bar-fill" style="width:70%"></div></div></td><td><div class="bar-wrap"><div class="bar-fill" style="width:70%"></div></div></td><td><div class="bar-wrap"><div class="bar-fill" style="width:65%"></div></div></td><td><div class="bar-wrap"><div class="bar-fill" style="width:90%"></div></div></td><td>+5</td><td>60</td><td>65</td><td>58</td></tr>
+          <tr><td>Rise of the Guardians</td><td><span class="badge bd">DWA</span></td><td class="hi">1.00</td><td><div class="bar-wrap"><div class="bar-fill" style="width:30%"></div></div></td><td><div class="bar-wrap"><div class="bar-fill" style="width:90%"></div></div></td><td><div class="bar-wrap"><div class="bar-fill" style="width:80%"></div></div></td><td><div class="bar-wrap"><div class="bar-fill" style="width:90%"></div></div></td><td><div class="bar-wrap"><div class="bar-fill" style="width:90%"></div></div></td><td class="hi">+14</td><td>30</td><td class="hi">44</td><td>40</td></tr>
+          <tr><td>Prince of Egypt</td><td><span class="badge bd">DWA</span></td><td class="hi">1.00</td><td><div class="bar-wrap"><div class="bar-fill" style="width:60%"></div></div></td><td><div class="bar-wrap"><div class="bar-fill" style="width:80%"></div></div></td><td><div class="bar-wrap"><div class="bar-fill" style="width:90%"></div></div></td><td><div class="bar-wrap"><div class="bar-fill" style="width:70%"></div></div></td><td><div class="bar-wrap"><div class="bar-fill" style="width:80%"></div></div></td><td class="hi">+16</td><td>28</td><td class="hi">44</td><td>35</td></tr>
+          <tr><td>Megamind</td><td><span class="badge bd">DWA</span></td><td class="hi">1.00</td><td><div class="bar-wrap"><div class="bar-fill" style="width:40%"></div></div></td><td><div class="bar-wrap"><div class="bar-fill" style="width:60%"></div></div></td><td><div class="bar-wrap"><div class="bar-fill" style="width:60%"></div></div></td><td><div class="bar-wrap"><div class="bar-fill" style="width:70%"></div></div></td><td><div class="bar-wrap"><div class="bar-fill" style="width:70%"></div></div></td><td>+9</td><td>24</td><td>33</td><td>32</td></tr>
+          <tr><td>Boss Baby</td><td><span class="badge bd">DWA</span></td><td class="hi">1.00</td><td><div class="bar-wrap"><div class="bar-fill" style="width:38%"></div></div></td><td><div class="bar-wrap"><div class="bar-fill" style="width:60%"></div></div></td><td><div class="bar-wrap"><div class="bar-fill" style="width:45%"></div></div></td><td><div class="bar-wrap"><div class="bar-fill" style="width:35%"></div></div></td><td><div class="bar-wrap"><div class="bar-fill" style="width:85%"></div></div></td><td>+4</td><td>32</td><td>36</td><td>35</td></tr>
+          <tr><td>Trolls</td><td><span class="badge bd">DWA</span></td><td class="hi">1.00</td><td><div class="bar-wrap"><div class="bar-fill" style="width:55%"></div></div></td><td><div class="bar-wrap"><div class="bar-fill" style="width:65%"></div></div></td><td><div class="bar-wrap"><div class="bar-fill" style="width:60%"></div></div></td><td><div class="bar-wrap"><div class="bar-fill" style="width:55%"></div></div></td><td><div class="bar-wrap"><div class="bar-fill" style="width:85%"></div></div></td><td>+5</td><td>55</td><td>60</td><td>52</td></tr>
+          <tr><td>Puss in Boots</td><td><span class="badge bd">DWA</span></td><td class="hi">1.00</td><td><div class="bar-wrap"><div class="bar-fill" style="width:50%"></div></div></td><td><div class="bar-wrap"><div class="bar-fill" style="width:70%"></div></div></td><td><div class="bar-wrap"><div class="bar-fill" style="width:75%"></div></div></td><td><div class="bar-wrap"><div class="bar-fill" style="width:70%"></div></div></td><td><div class="bar-wrap"><div class="bar-fill" style="width:95%"></div></div></td><td>+4</td><td>58</td><td>62</td><td>60</td></tr>
+          <tr><td>Antz</td><td><span class="badge bd">DWA</span></td><td class="hi">1.00</td><td><div class="bar-wrap"><div class="bar-fill" style="width:20%"></div></div></td><td><div class="bar-wrap"><div class="bar-fill" style="width:50%"></div></div></td><td><div class="bar-wrap"><div class="bar-fill" style="width:30%"></div></div></td><td><div class="bar-wrap"><div class="bar-fill" style="width:25%"></div></div></td><td><div class="bar-wrap"><div class="bar-fill red" style="width:20%"></div></div></td><td>+4</td><td>17</td><td>21</td><td>22</td></tr>
+          <tr><td>Spirit (animated)</td><td><span class="badge bd">DWA</span></td><td class="hi">1.00</td><td><div class="bar-wrap"><div class="bar-fill" style="width:30%"></div></div></td><td><div class="bar-wrap"><div class="bar-fill" style="width:40%"></div></div></td><td><div class="bar-wrap"><div class="bar-fill" style="width:40%"></div></div></td><td><div class="bar-wrap"><div class="bar-fill" style="width:35%"></div></div></td><td><div class="bar-wrap"><div class="bar-fill" style="width:80%"></div></div></td><td>+5</td><td>12</td><td>17</td><td>20</td></tr>
+          <tr><td colspan="12" class="era">Universal Legacy / Amblin</td></tr>
+          <tr><td>An American Tail</td><td><span class="badge bu">Univ.</span></td><td class="hi">1.00</td><td><div class="bar-wrap"><div class="bar-fill amber" style="width:60%"></div></div></td><td><div class="bar-wrap"><div class="bar-fill amber" style="width:80%"></div></div></td><td><div class="bar-wrap"><div class="bar-fill amber" style="width:70%"></div></div></td><td><div class="bar-wrap"><div class="bar-fill amber" style="width:50%"></div></div></td><td><div class="bar-wrap"><div class="bar-fill amber" style="width:80%"></div></div></td><td class="hi">+10</td><td>18</td><td class="hi">28</td><td>22</td></tr>
+          <tr><td>Balto</td><td><span class="badge bu">Univ.</span></td><td class="hi">1.00</td><td><div class="bar-wrap"><div class="bar-fill amber" style="width:40%"></div></div></td><td><div class="bar-wrap"><div class="bar-fill amber" style="width:90%"></div></div></td><td><div class="bar-wrap"><div class="bar-fill amber" style="width:60%"></div></div></td><td><div class="bar-wrap"><div class="bar-fill amber" style="width:60%"></div></div></td><td><div class="bar-wrap"><div class="bar-fill amber" style="width:90%"></div></div></td><td class="hi">+12</td><td>8</td><td class="hi">20</td><td>18</td></tr>
+          <tr><td>Woody Woodpecker</td><td><span class="badge bu">Univ.</span></td><td class="hi">1.00</td><td><div class="bar-wrap"><div class="bar-fill amber" style="width:70%"></div></div></td><td><div class="bar-wrap"><div class="bar-fill amber" style="width:70%"></div></div></td><td><div class="bar-wrap"><div class="bar-fill amber" style="width:60%"></div></div></td><td><div class="bar-wrap"><div class="bar-fill amber" style="width:50%"></div></div></td><td><div class="bar-wrap"><div class="bar-fill amber" style="width:70%"></div></div></td><td>+11</td><td>18</td><td>29</td><td>25</td></tr>
+          <tr><td>Curious George</td><td><span class="badge bu">Univ.</span></td><td>0.90</td><td><div class="bar-wrap"><div class="bar-fill amber" style="width:60%"></div></div></td><td><div class="bar-wrap"><div class="bar-fill amber" style="width:60%"></div></div></td><td><div class="bar-wrap"><div class="bar-fill amber" style="width:55%"></div></div></td><td><div class="bar-wrap"><div class="bar-fill amber" style="width:45%"></div></div></td><td><div class="bar-wrap"><div class="bar-fill amber" style="width:50%"></div></div></td><td>+6</td><td>18</td><td>24</td><td>32</td></tr>
+          <tr><td colspan="12" class="era">Licensed / Lapsed</td></tr>
+          <tr><td>Super Mario Bros.</td><td><span class="badge bi">Illum.</span></td><td>0.65</td><td><div class="bar-wrap"><div class="bar-fill amber" style="width:90%"></div></div></td><td><div class="bar-wrap"><div class="bar-fill amber" style="width:100%"></div></div></td><td><div class="bar-wrap"><div class="bar-fill amber" style="width:100%"></div></div></td><td><div class="bar-wrap"><div class="bar-fill amber" style="width:100%"></div></div></td><td><div class="bar-wrap"><div class="bar-fill amber" style="width:65%"></div></div></td><td>+5</td><td>52</td><td>57</td><td>82</td></tr>
+          <tr><td>Simpsons (licensed)</td><td><span class="badge bl">Lic.</span></td><td class="lo">0.45</td><td><div class="bar-wrap"><div class="bar-fill red" style="width:90%"></div></div></td><td><div class="bar-wrap"><div class="bar-fill red" style="width:95%"></div></div></td><td><div class="bar-wrap"><div class="bar-fill red" style="width:100%"></div></div></td><td><div class="bar-wrap"><div class="bar-fill red" style="width:100%"></div></div></td><td><div class="bar-wrap"><div class="bar-fill red" style="width:20%"></div></div></td><td>+3</td><td>23</td><td>26</td><td>80</td></tr>
+          <tr><td>Alvin & Chipmunks*</td><td><span class="badge bl">Lic.</span></td><td class="lo">0.35</td><td><div class="bar-wrap"><div class="bar-fill red" style="width:65%"></div></div></td><td><div class="bar-wrap"><div class="bar-fill red" style="width:70%"></div></div></td><td><div class="bar-wrap"><div class="bar-fill red" style="width:60%"></div></div></td><td><div class="bar-wrap"><div class="bar-fill red" style="width:50%"></div></div></td><td><div class="bar-wrap"><div class="bar-fill red" style="width:15%"></div></div></td><td>+4</td><td>15</td><td>19</td><td>48</td></tr>
+          <tr><td>Wing Commander Academy</td><td><span class="badge bu">Univ.</span></td><td class="lo">0.50</td><td><div class="bar-wrap"><div class="bar-fill red" style="width:5%"></div></div></td><td><div class="bar-wrap"><div class="bar-fill red" style="width:10%"></div></div></td><td><div class="bar-wrap"><div class="bar-fill red" style="width:8%"></div></div></td><td><div class="bar-wrap"><div class="bar-fill red" style="width:8%"></div></div></td><td><div class="bar-wrap"><div class="bar-fill red" style="width:50%"></div></div></td><td>+1</td><td>2</td><td>3</td><td>5</td></tr>
+        </tbody>
+      </table>
+      <p class="note">Bar charts = sub-scores (0–10 scale). Blue = Illumination, Green = DreamWorks, Amber = Universal/Legacy, Red = Licensed/lapsed. NUM = Nostalgia Uplift Multiplier added to Net Score to produce Revival Score. * Alvin & Chipmunks: Universal holds no current rights; revival requires full new licensing deal with Bagdasarian.</p>
+    </div>
+  </div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
+<script>
+function showTab(id) {
+  ['matrix','fruit','calc','table'].forEach((t,i) => {
+    document.querySelectorAll('.tab')[i].classList.toggle('active', t===id);
+    document.getElementById(t).classList.toggle('active', t===id);
+  });
+}
+
+// [label, xSearch, netScore, revivalScore, uplift, bo, bg, bc, highNostalgia]
+const IPs = [
+  ['Despicable Me/Minions',95,96,98,2,5.6,'rgba(55,138,221,0.6)','#378ADD',false],
+  ['Shrek (incl. Puss)',88,84,87,3,4.0,'rgba(99,153,34,0.55)','#639922',false],
+  ['Super Mario Bros.',82,52,57,5,1.4,'rgba(186,117,23,0.55)','#BA7517',false],
+  ['Kung Fu Panda',72,74,78,4,2.0,'rgba(99,153,34,0.55)','#639922',false],
+  ['How to Train Your Dragon',68,72,77,5,1.6,'rgba(99,153,34,0.55)','#639922',false],
+  ['Simpsons (licensed)',80,23,26,3,0.4,'rgba(163,45,45,0.55)','#A32D2D',false],
+  ['Madagascar',58,60,65,5,2.25,'rgba(99,153,34,0.55)','#639922',false],
+  ['Puss in Boots',60,58,62,4,1.04,'rgba(99,153,34,0.55)','#639922',false],
+  ['Trolls',52,55,60,5,0.98,'rgba(99,153,34,0.55)','#639922',false],
+  ['The Grinch',55,40,48,8,0.51,'rgba(55,138,221,0.6)','#378ADD',false],
+  ['Secret Life of Pets',42,45,49,4,1.08,'rgba(55,138,221,0.6)','#378ADD',false],
+  ['Sing',38,38,43,5,0.63,'rgba(55,138,221,0.6)','#378ADD',false],
+  ['Boss Baby',35,32,36,4,0.73,'rgba(99,153,34,0.55)','#639922',false],
+  ['The Lorax',30,28,34,6,0.35,'rgba(55,138,221,0.6)','#378ADD',false],
+  ['Rise of the Guardians',40,30,44,14,0.307,'rgba(99,153,34,0.55)','#639922',true],
+  ['Prince of Egypt',35,28,44,16,0.219,'rgba(99,153,34,0.55)','#639922',true],
+  ['Megamind',32,24,33,9,0.32,'rgba(99,153,34,0.55)','#639922',true],
+  ['Migration',28,26,29,3,0.30,'rgba(55,138,221,0.6)','#378ADD',false],
+  ['Alvin & Chipmunks*',48,15,19,4,1.39,'rgba(163,45,45,0.55)','#A32D2D',false],
+  ['Curious George',32,18,24,6,0.071,'rgba(212,83,126,0.6)','#D4537E',false],
+  ['Woody Woodpecker',25,18,29,11,0.015,'rgba(212,83,126,0.6)','#D4537E',true],
+  ['An American Tail',22,18,28,10,0.107,'rgba(212,83,126,0.6)','#D4537E',true],
+  ['Antz',22,17,21,4,0.172,'rgba(99,153,34,0.55)','#639922',false],
+  ['Spirit (animated)',20,12,17,5,0.122,'rgba(99,153,34,0.55)','#639922',false],
+  ['Penguins of Madagascar',26,22,26,4,0.37,'rgba(99,153,34,0.55)','#639922',false],
+  ['Balto',18,8,20,12,0.011,'rgba(212,83,126,0.6)','#D4537E',true],
+  ['Wing Commander Academy',5,2,3,1,0.002,'rgba(163,45,45,0.55)','#A32D2D',false],
+];
+
+let mode = 'revival';
+
+function getY(d) {
+  if (mode === 'revival') return d[3];
+  if (mode === 'net') return d[2];
+  return d[4]; // uplift delta
+}
+
+function buildData() {
+  return IPs.map(d => ({
+    x: d[1], y: getY(d),
+    yNet: d[2], yRevival: d[3], yUplift: d[4],
+    r: Math.max(5, Math.sqrt(d[5]) * 20),
+    label: d[0], bo: d[5],
+    bg: d[6], bc: d[7], highNost: d[8]
+  }));
+}
+
+function tooltipFn(ctx) {
+  const d = ctx.raw;
+  return [
+    d.label,
+    `Search index: ${d.x}`,
+    `Net score (post-licensing): ${d.yNet}`,
+    `Nostalgia uplift: +${d.yUplift}`,
+    `Revival-adjusted score: ${d.yRevival}`,
+    `Franchise BO: $${d.bo.toFixed(2)}B`,
+    d.highNost ? '★ High nostalgia uplift candidate' : ''
+  ].filter(Boolean);
+}
+
+function setMode(m) {
+  mode = m;
+  ['revival','net','uplift'].forEach(id => {
+    document.getElementById('btn-'+id).classList.toggle('on', id===m);
+  });
+  chart.data.datasets[0].data = buildData();
+  chart.update();
+}
+
+const ringPlugin = {
+  id: 'rings',
+  afterDatasetsDraw(ch) {
+    const ctx = ch.ctx;
+    ch.data.datasets[0].data.forEach((pt, pi) => {
+      if (!pt.highNost) return;
+      const meta = ch.getDatasetMeta(0);
+      const el = meta.data[pi];
+      if (!el) return;
+      const { x, y } = el.getCenterPoint();
+      const r = el.options.radius;
+      ctx.save();
+      ctx.beginPath();
+      ctx.arc(x, y, r + 4, 0, Math.PI * 2);
+      ctx.strokeStyle = 'rgba(255,255,255,0.85)';
+      ctx.lineWidth = 2.5;
+      ctx.stroke();
+      ctx.beginPath();
+      ctx.arc(x, y, r + 4, 0, Math.PI * 2);
+      ctx.strokeStyle = '#BA7517';
+      ctx.lineWidth = 1.5;
+      ctx.setLineDash([4, 3]);
+      ctx.stroke();
+      ctx.restore();
+    });
+  }
+};
+
+const labelPlugin = {
+  id: 'lbl',
+  afterDatasetsDraw(ch) {
+    const ctx = ch.ctx;
+    ch.data.datasets[0].data.forEach((pt, pi) => {
+      const meta = ch.getDatasetMeta(0);
+      if (!meta.visible) return;
+      const el = meta.data[pi];
+      if (!el) return;
+      const { x, y } = el.getCenterPoint();
+      const r = el.options.radius;
+      ctx.save();
+      ctx.font = '10px sans-serif';
+      ctx.fillStyle = 'rgba(35,35,35,0.9)';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'bottom';
+      const mc = r > 28 ? 22 : r > 16 ? 16 : 10;
+      const lbl = pt.label.length > mc ? pt.label.slice(0, mc-1)+'…' : pt.label;
+      ctx.fillText(lbl, x, y - r - (pt.highNost ? 8 : 3));
+      ctx.restore();
+    });
+  }
+};
+
+const chart = new Chart(document.getElementById('mc'), {
+  type: 'bubble',
+  data: { datasets: [{
+    label: 'IP',
+    data: buildData(),
+    backgroundColor: ctx => ctx.raw ? ctx.raw.bg : 'rgba(99,153,34,0.5)',
+    borderColor: ctx => ctx.raw ? ctx.raw.bc : '#639922',
+    borderWidth: 1.5,
+  }]},
+  plugins: [ringPlugin, labelPlugin],
+  options: {
+    responsive: true, maintainAspectRatio: false,
+    layout: { padding: { top: 32, right: 20, bottom: 8, left: 8 } },
+    plugins: {
+      legend: { display: false },
+      tooltip: { callbacks: { label: tooltipFn } }
+    },
+    scales: {
+      x: { min:0, max:105,
+        title:{ display:true, text:'Annual search volume index →', font:{size:12}, color:'#888' },
+        grid:{ color:'rgba(128,128,128,0.1)' }, ticks:{ font:{size:11} }
+      },
+      y: { min:0, max:105,
+        title:{ display:true, text:'Profit potential score →', font:{size:12}, color:'#888' },
+        grid:{ color:'rgba(128,128,128,0.1)' }, ticks:{ font:{size:11} }
+      }
+    }
+  }
+});
+</script>
